@@ -1,0 +1,1452 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PawCare — Where Every Dog Leaves Happy</title>
+  <meta name="description" content="PawCare is a premium dog grooming salon offering bathing, styling, nail trimming, and more. Book your appointment today!">
+  <link rel="stylesheet" href="https://cdn.hugeicons.com/font/hgi-stroke-rounded.css" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    @font-face {
+      font-family: 'LINE Seed Sans';
+      src: url('/fonts/LINESeedSans_W_Th.woff2') format('woff2');
+      font-weight: 100;
+      font-style: normal;
+      font-display: swap;
+    }
+    @font-face {
+      font-family: 'LINE Seed Sans';
+      src: url('/fonts/LINESeedSans_W_Rg.woff2') format('woff2');
+      font-weight: 400;
+      font-style: normal;
+      font-display: swap;
+    }
+    @font-face {
+      font-family: 'LINE Seed Sans';
+      src: url('/fonts/LINESeedSans_W_Bd.woff2') format('woff2');
+      font-weight: 700;
+      font-style: normal;
+      font-display: swap;
+    }
+    @font-face {
+      font-family: 'LINE Seed Sans';
+      src: url('/fonts/LINESeedSans_W_XBd.woff2') format('woff2');
+      font-weight: 800;
+      font-style: normal;
+      font-display: swap;
+    }
+    @font-face {
+      font-family: 'LINE Seed Sans';
+      src: url('/fonts/LINESeedSans_W_He.woff2') format('woff2');
+      font-weight: 900;
+      font-style: normal;
+      font-display: swap;
+    }
+  </style>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            heading: ['LINE Seed Sans', 'sans-serif'],
+            body: ['LINE Seed Sans', 'sans-serif'],
+          },
+          colors: {
+            brand: {
+              bg: '#FDF8F3',
+              primary: '#1B4332',
+              'primary-light': '#2D6A4F',
+              accent: '#E8A838',
+              'accent-light': '#F5C563',
+              text: '#2D2D2D',
+              surface: '#F5EDE4',
+              'surface-dark': '#EAE0D5',
+              muted: '#7A7A7A',
+              white: '#FFFFFF',
+            }
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    :root {
+      --color-bg: #FDF8F3;
+      --color-primary: #1B4332;
+      --color-primary-light: #2D6A4F;
+      --color-accent: #E8A838;
+      --color-accent-light: #F5C563;
+      --color-text: #2D2D2D;
+      --color-surface: #F5EDE4;
+      --color-surface-dark: #EAE0D5;
+      --color-muted: #7A7A7A;
+      --radius-0: 0px;
+      --radius-2: 2px;
+      --radius-4: 4px;
+      --radius-6: 6px;
+      --radius-8: 8px;
+      --radius-10: 10px;
+      --radius-12: 12px;
+      --radius-16: 16px;
+      --radius-20: 20px;
+      --radius-24: 24px;
+      --radius-28: 28px;
+      --radius-32: 32px;
+      --radius-40: 40px;
+      --radius-48: 48px;
+      --radius-56: 56px;
+      --radius-64: 64px;
+      --radius-full: 9999px;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      font-family: 'LINE Seed Sans', sans-serif;
+      color: var(--color-text);
+      background-color: var(--color-bg);
+    }
+
+    h1, h2, h3, h4, h5, h6 {
+      font-family: 'LINE Seed Sans', sans-serif;
+    }
+
+    /* Fade-in animation */
+    .fade-in {
+      opacity: 0;
+      transform: translateY(30px);
+      transition: opacity 0.7s ease-out, transform 0.7s ease-out;
+    }
+    .fade-in.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+    .fade-in-left {
+      opacity: 0;
+      transform: translateX(-40px);
+      transition: opacity 0.7s ease-out, transform 0.7s ease-out;
+    }
+    .fade-in-left.visible {
+      opacity: 1;
+      transform: translateX(0);
+    }
+    .fade-in-right {
+      opacity: 0;
+      transform: translateX(40px);
+      transition: opacity 0.7s ease-out, transform 0.7s ease-out;
+    }
+    .fade-in-right.visible {
+      opacity: 1;
+      transform: translateX(0);
+    }
+
+    /* Gallery marquee */
+    @keyframes gallery-scroll {
+      0%   { transform: translateX(0); }
+      100% { transform: translateX(-50%); }
+    }
+    .gallery-track {
+      animation: gallery-scroll 36s linear infinite;
+      display: flex;
+      width: max-content;
+      will-change: transform;
+    }
+    .gallery-track:hover {
+      animation-play-state: paused;
+    }
+    .gallery-card {
+      transition: transform 0.35s ease;
+      position: relative;
+      flex-shrink: 0;
+    }
+    .gallery-card:hover {
+      transform: rotate(0deg) translateY(-14px) scale(1.06) !important;
+      z-index: 20 !important;
+    }
+
+    /* FAQ accordion */
+    .faq-answer {
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 0.4s ease, padding 0.4s ease;
+    }
+    .faq-answer.open {
+      max-height: 500px;
+    }
+    .faq-icon {
+      transition: transform 0.3s ease;
+    }
+    .faq-icon.rotate {
+      transform: rotate(45deg);
+    }
+
+    /* Pricing popular card glow */
+    .pricing-popular {
+    }
+
+    /* Mobile menu */
+    .mobile-menu {
+      transform: translateX(100%);
+      transition: transform 0.3s ease;
+    }
+    .mobile-menu.open {
+      transform: translateX(0);
+    }
+
+    /* Paw print decorative pattern */
+    .paw-pattern {
+      background-image: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='%231B4332' fill-opacity='0.04'%3E%3Cellipse cx='30' cy='38' rx='8' ry='10'/%3E%3Ccircle cx='20' cy='24' r='5'/%3E%3Ccircle cx='40' cy='24' r='5'/%3E%3Ccircle cx='15' cy='34' r='4'/%3E%3Ccircle cx='45' cy='34' r='4'/%3E%3C/g%3E%3C/svg%3E");
+    }
+
+    /* Smooth scroll offset for sticky header */
+    section[id] {
+      scroll-margin-top: 80px;
+    }
+
+    /* Button hover lift */
+    .btn-lift {
+      transition: transform 0.2s ease;
+    }
+    .btn-lift:hover {
+      transform: translateY(-2px);
+    }
+
+
+    /* Hide scrollbars (page still scrolls) */
+    html,
+    body {
+      scrollbar-width: none; /* Firefox */
+      -ms-overflow-style: none; /* IE / legacy Edge */
+    }
+    html::-webkit-scrollbar,
+    body::-webkit-scrollbar {
+      display: none; /* Chrome, Safari, Opera */
+    }
+  </style>
+</head>
+<body class="antialiased">
+
+  <!-- ============================================ -->
+  <!-- 1. HEADER                                    -->
+  <!-- ============================================ -->
+  <header id="header" class="fixed top-0 left-0 right-0 z-50 transition-all duration-300 py-3 sm:py-4">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-14 bg-white/90 backdrop-blur-md rounded-full px-2 border border-brand-surface-dark/30">
+        <!-- Logo -->
+        <a href="#" class="flex items-center gap-2 group" aria-label="PawCare Home">
+          <div class="w-10 h-10 bg-brand-primary rounded-full flex items-center justify-center group-hover:scale-105 transition-transform">
+            <svg class="w-6 h-6 text-white" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M12 18c-1.5 0-2.8-.6-3.7-1.5C7.3 15.6 6.5 14 6.5 12.5c0-1 .3-1.9.8-2.7.5-.8 1.2-1.3 2-1.5.3-.1.5 0 .7.2.2.2.2.5.1.7-.4.6-.6 1.2-.6 1.8 0 1.8 1.5 3.2 3.5 3.2s3.5-1.4 3.5-3.2c0-.6-.2-1.2-.6-1.8-.1-.2-.1-.5.1-.7.2-.2.4-.3.7-.2.8.2 1.5.7 2 1.5.5.8.8 1.7.8 2.7 0 1.5-.8 3.1-1.8 4C16.8 17.4 13.5 18 12 18zM8.5 8c-1.1 0-2-.9-2-2s.9-2 2-2 2 .9 2 2-.9 2-2 2zm7 0c-1.1 0-2-.9-2-2s.9-2 2-2 2 .9 2 2-.9 2-2 2zM5 11c-1.1 0-2-.9-2-2s.9-2 2-2 2 .9 2 2-.9 2-2 2zm14 0c-1.1 0-2-.9-2-2s.9-2 2-2 2 .9 2 2-.9 2-2 2z"/>
+            </svg>
+          </div>
+          <span class="font-heading font-bold text-xl text-brand-primary">PawCare</span>
+        </a>
+
+        <!-- Desktop Navigation -->
+        <nav class="hidden lg:flex items-center gap-8" aria-label="Main navigation">
+          <a href="#services" class="text-sm font-medium text-brand-text hover:text-brand-primary transition-colors">Services</a>
+          <a href="#about" class="text-sm font-medium text-brand-text hover:text-brand-primary transition-colors">About</a>
+          <a href="#gallery" class="text-sm font-medium text-brand-text hover:text-brand-primary transition-colors">Gallery</a>
+          <a href="#team" class="text-sm font-medium text-brand-text hover:text-brand-primary transition-colors">Team</a>
+          <a href="#pricing" class="text-sm font-medium text-brand-text hover:text-brand-primary transition-colors">Pricing</a>
+          <a href="#faq" class="text-sm font-medium text-brand-text hover:text-brand-primary transition-colors">FAQ</a>
+          <a href="#contact" class="text-sm font-medium text-brand-text hover:text-brand-primary transition-colors">Contact</a>
+        </nav>
+
+        <!-- CTA + Mobile Toggle -->
+        <div class="flex items-center gap-4">
+          <a href="#contact" class="hidden sm:inline-flex items-center px-6 py-2.5 bg-brand-primary text-white text-sm font-semibold rounded-full hover:bg-brand-primary-light btn-lift">
+            Book Now
+          </a>
+          <button id="menu-toggle" class="lg:hidden p-2 text-brand-primary" aria-label="Toggle navigation menu" aria-expanded="false">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"/>
+            </svg>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Mobile Menu -->
+    <div id="mobile-menu" class="mobile-menu fixed top-0 right-0 w-72 h-full bg-brand-bg shadow-2xl z-50 p-6 lg:hidden" role="dialog" aria-label="Mobile navigation">
+      <div class="flex justify-between items-center mb-8">
+        <span class="font-heading font-bold text-lg text-brand-primary">Menu</span>
+        <button id="menu-close" class="p-2 text-brand-primary" aria-label="Close menu">
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/>
+          </svg>
+        </button>
+      </div>
+      <nav class="flex flex-col gap-4" aria-label="Mobile navigation">
+        <a href="#services" class="text-base font-medium text-brand-text hover:text-brand-primary transition-colors py-2 border-b border-brand-surface">Services</a>
+        <a href="#about" class="text-base font-medium text-brand-text hover:text-brand-primary transition-colors py-2 border-b border-brand-surface">About</a>
+        <a href="#gallery" class="text-base font-medium text-brand-text hover:text-brand-primary transition-colors py-2 border-b border-brand-surface">Gallery</a>
+        <a href="#team" class="text-base font-medium text-brand-text hover:text-brand-primary transition-colors py-2 border-b border-brand-surface">Team</a>
+        <a href="#pricing" class="text-base font-medium text-brand-text hover:text-brand-primary transition-colors py-2 border-b border-brand-surface">Pricing</a>
+        <a href="#faq" class="text-base font-medium text-brand-text hover:text-brand-primary transition-colors py-2 border-b border-brand-surface">FAQ</a>
+        <a href="#contact" class="text-base font-medium text-brand-text hover:text-brand-primary transition-colors py-2 border-b border-brand-surface">Contact</a>
+        <a href="#contact" class="mt-4 inline-flex items-center justify-center px-6 py-3 bg-brand-primary text-white text-sm font-semibold rounded-full hover:bg-brand-primary-light">
+          Book Now
+        </a>
+      </nav>
+    </div>
+    <div id="menu-overlay" class="fixed inset-0 bg-black/30 z-40 hidden lg:hidden" aria-hidden="true"></div>
+  </header>
+
+  <main>
+    <!-- ============================================ -->
+    <!-- 2. HERO / BANNER                             -->
+    <!-- ============================================ -->
+    <section id="hero" class="pt-20 bg-brand-bg">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-8 sm:pt-10 pb-8 sm:pb-24">
+        <!-- Large rounded hero card -->
+        <div class="bg-brand-surface rounded-[var(--radius-32)] overflow-hidden">
+          <div class="grid lg:grid-cols-2 min-h-[560px] lg:min-h-[620px]">
+
+            <!-- Left: Portrait Image -->
+            <div class="relative order-2 lg:order-1 h-72 sm:h-96 lg:h-auto">
+              <img
+                src="https://placedog.net/700/800?id=1"
+                alt="Professional groomer caring for a happy dog at PawCare salon"
+                class="w-full h-full object-cover object-center"
+                loading="eager"
+              >
+            </div>
+
+            <!-- Right: Text Content -->
+            <div class="order-1 lg:order-2 flex flex-col justify-center px-8 sm:px-12 lg:px-14 py-12 lg:py-16 relative">
+
+              <!-- Paw print icon -->
+              <div class="mb-6" aria-hidden="true">
+                <svg width="48" height="44" viewBox="0 0 48 44" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <ellipse cx="24" cy="30" rx="10" ry="12" fill="var(--color-primary)" opacity="0.18"/>
+                  <circle cx="12" cy="16" r="6" fill="var(--color-primary)" opacity="0.25"/>
+                  <circle cx="36" cy="16" r="6" fill="var(--color-primary)" opacity="0.18"/>
+                  <circle cx="7"  cy="26" r="5" fill="var(--color-primary)" opacity="0.12"/>
+                  <circle cx="41" cy="26" r="5" fill="var(--color-primary)" opacity="0.12"/>
+                  <ellipse cx="24" cy="30" rx="7" ry="9" fill="var(--color-primary)"/>
+                  <circle cx="12" cy="16" r="4.5" fill="var(--color-primary)"/>
+                  <circle cx="36" cy="16" r="4.5" fill="var(--color-primary)"/>
+                  <circle cx="7"  cy="26" r="3.5" fill="var(--color-primary)"/>
+                  <circle cx="41" cy="26" r="3.5" fill="var(--color-primary)"/>
+                </svg>
+              </div>
+
+              <!-- Heading -->
+              <h1 class="font-heading font-extrabold text-4xl sm:text-5xl lg:text-5xl xl:text-6xl text-brand-primary leading-[1.1] mb-5">
+                Keep your pet<br>looking their<br>best today
+              </h1>
+
+              <!-- Subtitle -->
+              <p class="text-brand-muted text-base sm:text-lg leading-relaxed mb-10 max-w-md">
+                Premium grooming services with love and care. Because your pup deserves to feel their absolute best — every single visit.
+              </p>
+
+              <!-- CTAs -->
+              <div class="flex flex-wrap items-center gap-5">
+                <a href="#contact" class="inline-flex items-center px-7 py-3.5 bg-brand-primary text-white font-bold rounded-full hover:bg-brand-primary-light btn-lift text-sm">
+                  Get in touch
+                </a>
+
+                <!-- Phone CTA -->
+                <a href="tel:+14155557297" class="inline-flex items-center justify-center px-6 py-3.5 border-2 border-brand-primary text-brand-primary font-heading font-bold text-sm rounded-full hover:bg-brand-primary hover:text-white transition-colors btn-lift">
+                  (415) 555-PAWS
+                </a>
+              </div>
+
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================ -->
+    <!-- 3. FEATURES                                  -->
+    <!-- ============================================ -->
+    <section id="services" class="bg-brand-surface py-20 sm:py-24">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center max-w-2xl mx-auto mb-16 fade-in">
+          <span class="inline-block px-4 py-1.5 bg-brand-primary/10 text-brand-primary rounded-full text-sm font-semibold mb-4">Our Services</span>
+          <h2 class="font-heading font-extrabold text-3xl sm:text-4xl text-brand-primary mb-4">Everything Your Pup Needs</h2>
+          <p class="text-brand-muted text-lg">From a simple bath to a full spa day, we offer a complete range of grooming services tailored to every breed and temperament.</p>
+        </div>
+        <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
+          <!-- Service Card 1 — Bathing & Drying -->
+          <div class="fade-in bg-white rounded-[var(--radius-24)] p-8 relative overflow-hidden group min-h-[320px] flex flex-col justify-end">
+            <div class="absolute top-6 right-6 bg-brand-accent/15 text-brand-accent text-sm font-bold px-3 py-1 rounded-full">$36.99</div>
+            <div class="w-14 h-14 bg-brand-primary/10 rounded-full flex items-center justify-center mb-5 group-hover:bg-brand-primary/20 transition-colors">
+              <i class="hgi-stroke hgi-droplet text-2xl text-brand-primary"></i>
+            </div>
+            <h3 class="font-heading font-bold text-xl text-brand-primary mb-2">Bathing & Drying</h3>
+            <p class="text-sm text-brand-muted leading-relaxed">Luxurious bath with premium shampoo, conditioner, and a fluffy blow dry that leaves their coat silky smooth.</p>
+            <!-- Decorative swirl -->
+            <svg class="absolute -bottom-6 -right-6 w-32 h-32 text-brand-primary/5" viewBox="0 0 120 120" fill="currentColor" aria-hidden="true"><circle cx="60" cy="60" r="60"/></svg>
+          </div>
+          <!-- Service Card 2 — Haircut & Styling -->
+          <div class="fade-in bg-white rounded-[var(--radius-24)] p-8 relative overflow-hidden group min-h-[320px] flex flex-col justify-end" style="transition-delay: 0.1s;">
+            <div class="absolute top-6 right-6 bg-brand-primary/10 text-brand-primary text-sm font-bold px-3 py-1 rounded-full">$99.99</div>
+            <div class="w-14 h-14 bg-brand-accent/15 rounded-full flex items-center justify-center mb-5 group-hover:bg-brand-accent/25 transition-colors">
+              <i class="hgi-stroke hgi-scissor-01 text-2xl text-brand-accent"></i>
+            </div>
+            <h3 class="font-heading font-bold text-xl text-brand-primary mb-2">Haircut & Styling</h3>
+            <p class="text-sm text-brand-muted leading-relaxed">Breed-specific styling, creative cuts, and finishing touches to make your pup the best-dressed on the block.</p>
+            <svg class="absolute -bottom-6 -right-6 w-32 h-32 text-brand-accent/5" viewBox="0 0 120 120" fill="currentColor" aria-hidden="true"><circle cx="60" cy="60" r="60"/></svg>
+          </div>
+          <!-- Service Card 3 — Nail Trimming -->
+          <div class="fade-in bg-white rounded-[var(--radius-24)] p-8 relative overflow-hidden group min-h-[320px] flex flex-col justify-end" style="transition-delay: 0.2s;">
+            <div class="absolute top-6 right-6 bg-brand-accent/15 text-brand-accent text-sm font-bold px-3 py-1 rounded-full">$45.99</div>
+            <div class="w-14 h-14 bg-brand-primary/10 rounded-full flex items-center justify-center mb-5 group-hover:bg-brand-primary/20 transition-colors">
+              <i class="hgi-stroke hgi-touch-01 text-2xl text-brand-primary"></i>
+            </div>
+            <h3 class="font-heading font-bold text-xl text-brand-primary mb-2">Nail Trimming</h3>
+            <p class="text-sm text-brand-muted leading-relaxed">Gentle and precise nail clipping and filing so your dog can walk comfortably and scratch-free.</p>
+            <svg class="absolute -bottom-6 -right-6 w-32 h-32 text-brand-primary/5" viewBox="0 0 120 120" fill="currentColor" aria-hidden="true"><circle cx="60" cy="60" r="60"/></svg>
+          </div>
+          <!-- Service Card 4 — Teeth Brushing -->
+          <div class="fade-in bg-white rounded-[var(--radius-24)] p-8 relative overflow-hidden group min-h-[320px] flex flex-col justify-end" style="transition-delay: 0.3s;">
+            <div class="absolute top-6 right-6 bg-brand-primary/10 text-brand-primary text-sm font-bold px-3 py-1 rounded-full">$150.99</div>
+            <div class="w-14 h-14 bg-brand-accent/15 rounded-full flex items-center justify-center mb-5 group-hover:bg-brand-accent/25 transition-colors">
+              <i class="hgi-stroke hgi-dental-tooth text-2xl text-brand-accent"></i>
+            </div>
+            <h3 class="font-heading font-bold text-xl text-brand-primary mb-2">Teeth Brushing</h3>
+            <p class="text-sm text-brand-muted leading-relaxed">Professional dental hygiene to keep your dog's teeth clean, breath fresh, and gums healthy.</p>
+            <svg class="absolute -bottom-6 -right-6 w-32 h-32 text-brand-accent/5" viewBox="0 0 120 120" fill="currentColor" aria-hidden="true"><circle cx="60" cy="60" r="60"/></svg>
+          </div>
+          <!-- Service Card 5 — Ear Cleaning -->
+          <div class="fade-in bg-white rounded-[var(--radius-24)] p-8 relative overflow-hidden group min-h-[320px] flex flex-col justify-end" style="transition-delay: 0.4s;">
+            <div class="absolute top-6 right-6 bg-brand-accent/15 text-brand-accent text-sm font-bold px-3 py-1 rounded-full">$22.99</div>
+            <div class="w-14 h-14 bg-brand-primary/10 rounded-full flex items-center justify-center mb-5 group-hover:bg-brand-primary/20 transition-colors">
+              <i class="hgi-stroke hgi-ear text-2xl text-brand-primary"></i>
+            </div>
+            <h3 class="font-heading font-bold text-xl text-brand-primary mb-2">Ear Cleaning</h3>
+            <p class="text-sm text-brand-muted leading-relaxed">Thorough and gentle ear cleaning to prevent infections and keep your pup's ears fresh and healthy.</p>
+            <svg class="absolute -bottom-6 -right-6 w-32 h-32 text-brand-primary/5" viewBox="0 0 120 120" fill="currentColor" aria-hidden="true"><circle cx="60" cy="60" r="60"/></svg>
+          </div>
+          <!-- Service Card 6 — Eye Care -->
+          <div class="fade-in bg-white rounded-[var(--radius-24)] p-8 relative overflow-hidden group min-h-[320px] flex flex-col justify-end" style="transition-delay: 0.5s;">
+            <div class="absolute top-6 right-6 bg-brand-primary/10 text-brand-primary text-sm font-bold px-3 py-1 rounded-full">$31.99</div>
+            <div class="w-14 h-14 bg-brand-accent/15 rounded-full flex items-center justify-center mb-5 group-hover:bg-brand-accent/25 transition-colors">
+              <i class="hgi-stroke hgi-eye text-2xl text-brand-accent"></i>
+            </div>
+            <h3 class="font-heading font-bold text-xl text-brand-primary mb-2">Eye Care</h3>
+            <p class="text-sm text-brand-muted leading-relaxed">Careful cleaning around the eyes to remove tear stains and keep your dog's vision area clear and comfortable.</p>
+            <svg class="absolute -bottom-6 -right-6 w-32 h-32 text-brand-accent/5" viewBox="0 0 120 120" fill="currentColor" aria-hidden="true"><circle cx="60" cy="60" r="60"/></svg>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================ -->
+    <!-- 4. TEXT SECTION (About / Why Choose Us)       -->
+    <!-- ============================================ -->
+    <section id="about" class="bg-brand-bg py-20 sm:py-24">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="grid lg:grid-cols-2 gap-12 lg:gap-20 items-center">
+          <div class="fade-in-left">
+            <span class="inline-block px-4 py-1.5 bg-brand-accent/15 text-brand-accent rounded-full text-sm font-semibold mb-4">Why PawCare</span>
+            <h2 class="font-heading font-extrabold text-3xl sm:text-4xl text-brand-primary mb-6 leading-tight">
+              We Treat Your Dog Like Family
+            </h2>
+            <p class="text-brand-muted text-base leading-relaxed mb-6">
+              At PawCare, we believe every dog deserves to feel their absolute best. Our team of certified groomers combines years of experience with genuine love for animals to deliver grooming that goes beyond looks — it's about comfort, health, and happiness.
+            </p>
+            <ul class="space-y-4 mb-8">
+              <li class="flex items-start gap-3">
+                <div class="w-6 h-6 rounded-full bg-brand-primary flex items-center justify-center flex-shrink-0 mt-0.5">
+                  <svg class="w-3.5 h-3.5 text-white" fill="currentColor" viewBox="0 0 20 20" aria-hidden="true"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/></svg>
+                </div>
+                <span class="text-brand-text text-sm"><strong>Certified professionals</strong> trained in handling all breeds and temperaments</span>
+              </li>
+              <li class="flex items-start gap-3">
+                <div class="w-6 h-6 rounded-full bg-brand-primary flex items-center justify-center flex-shrink-0 mt-0.5">
+                  <svg class="w-3.5 h-3.5 text-white" fill="currentColor" viewBox="0 0 20 20" aria-hidden="true"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/></svg>
+                </div>
+                <span class="text-brand-text text-sm"><strong>Organic, hypoallergenic products</strong> safe for sensitive skin</span>
+              </li>
+              <li class="flex items-start gap-3">
+                <div class="w-6 h-6 rounded-full bg-brand-primary flex items-center justify-center flex-shrink-0 mt-0.5">
+                  <svg class="w-3.5 h-3.5 text-white" fill="currentColor" viewBox="0 0 20 20" aria-hidden="true"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/></svg>
+                </div>
+                <span class="text-brand-text text-sm"><strong>Calm, stress-free environment</strong> designed to keep your dog relaxed</span>
+              </li>
+              <li class="flex items-start gap-3">
+                <div class="w-6 h-6 rounded-full bg-brand-primary flex items-center justify-center flex-shrink-0 mt-0.5">
+                  <svg class="w-3.5 h-3.5 text-white" fill="currentColor" viewBox="0 0 20 20" aria-hidden="true"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/></svg>
+                </div>
+                <span class="text-brand-text text-sm"><strong>Flexible scheduling</strong> with online booking and same-day availability</span>
+              </li>
+            </ul>
+            <a href="#contact" class="inline-flex items-center text-brand-primary font-semibold text-sm hover:text-brand-primary-light transition-colors group">
+              Learn More About Us
+              <svg class="w-4 h-4 ml-2 group-hover:translate-x-1 transition-transform" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M17 8l4 4m0 0l-4 4m4-4H3"/></svg>
+            </a>
+          </div>
+          <div class="fade-in-right relative overflow-hidden">
+            <div class="rounded-[var(--radius-32)] overflow-hidden">
+              <img src="https://placedog.net/600/500?id=5" alt="Dog groomer gently brushing a happy poodle at PawCare" class="w-full h-[400px] sm:h-[480px] object-cover" loading="lazy">
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================ -->
+    <!-- 6. GALLERY                                    -->
+    <!-- ============================================ -->
+    <section id="gallery" class="bg-brand-bg pt-20 sm:pt-24 pb-20 sm:pb-24">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <!-- Heading -->
+        <div class="text-center max-w-2xl mx-auto mb-14 fade-in">
+          <span class="inline-block px-4 py-1.5 bg-brand-accent/15 text-brand-accent rounded-full text-sm font-semibold mb-4">Our Work</span>
+          <h2 class="font-heading font-extrabold text-3xl sm:text-4xl lg:text-5xl text-brand-primary mb-4">
+            Happy pets,<br>stunning styles
+          </h2>
+          <p class="text-brand-muted text-lg mb-8">Browse some of our favorite transformations. Every groom tells a story of tail wags and belly rubs.</p>
+          <a href="#contact" class="inline-flex items-center px-8 py-3.5 bg-brand-primary text-white font-semibold rounded-full hover:bg-brand-primary-light btn-lift text-sm">
+            Book a Grooming Session
+            <svg class="w-4 h-4 ml-2" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M17 8l4 4m0 0l-4 4m4-4H3"/></svg>
+          </a>
+        </div>
+      </div>
+
+      <!-- Infinite marquee — overflows viewport intentionally -->
+      <div class="overflow-hidden py-10 pb-20">
+        <div class="gallery-track items-center">
+
+          <!-- ── Set A ── -->
+          <div class="gallery-card w-56 sm:w-64 lg:w-72" style="transform: rotate(-6deg) translateY(24px); z-index: 1;">
+            <div class="bg-white rounded-[var(--radius-20)] p-2.5 border border-brand-surface-dark">
+              <img src="https://placedog.net/400/520?id=2" alt="Freshly groomed golden retriever smiling" class="w-full h-64 sm:h-72 lg:h-80 object-cover rounded-[var(--radius-16)]" loading="lazy">
+            </div>
+          </div>
+          <div class="gallery-card w-56 sm:w-64 lg:w-72" style="transform: rotate(4deg) translateY(-28px); margin-left: -52px; z-index: 2;">
+            <div class="bg-white rounded-[var(--radius-20)] p-2.5 border border-brand-surface-dark">
+              <img src="https://placedog.net/400/520?id=3" alt="Fluffy poodle after a full grooming session" class="w-full h-64 sm:h-72 lg:h-80 object-cover rounded-[var(--radius-16)]" loading="lazy">
+            </div>
+          </div>
+          <div class="gallery-card w-56 sm:w-64 lg:w-72" style="transform: rotate(-3deg) translateY(16px); margin-left: -52px; z-index: 3;">
+            <div class="bg-white rounded-[var(--radius-20)] p-2.5 border border-brand-surface-dark">
+              <img src="https://placedog.net/400/520?id=4" alt="Happy Doberman with a yellow collar" class="w-full h-64 sm:h-72 lg:h-80 object-cover rounded-[var(--radius-16)]" loading="lazy">
+            </div>
+          </div>
+          <div class="gallery-card w-56 sm:w-64 lg:w-72" style="transform: rotate(5deg) translateY(-32px); margin-left: -52px; z-index: 4;">
+            <div class="bg-white rounded-[var(--radius-20)] p-2.5 border border-brand-surface-dark">
+              <img src="https://placedog.net/400/520?id=6" alt="Shih Tzu with a fresh haircut looking adorable" class="w-full h-64 sm:h-72 lg:h-80 object-cover rounded-[var(--radius-16)]" loading="lazy">
+            </div>
+          </div>
+          <div class="gallery-card w-56 sm:w-64 lg:w-72" style="transform: rotate(-4deg) translateY(28px); margin-left: -52px; z-index: 5;">
+            <div class="bg-white rounded-[var(--radius-20)] p-2.5 border border-brand-surface-dark">
+              <img src="https://placedog.net/400/520?id=7" alt="Terrier mix smiling after grooming" class="w-full h-64 sm:h-72 lg:h-80 object-cover rounded-[var(--radius-16)]" loading="lazy">
+            </div>
+          </div>
+          <div class="gallery-card w-56 sm:w-64 lg:w-72" style="transform: rotate(3deg) translateY(-18px); margin-left: -52px; z-index: 6;">
+            <div class="bg-white rounded-[var(--radius-20)] p-2.5 border border-brand-surface-dark">
+              <img src="https://placedog.net/400/520?id=8" alt="Dachshund looking dapper after a styling session" class="w-full h-64 sm:h-72 lg:h-80 object-cover rounded-[var(--radius-16)]" loading="lazy">
+            </div>
+          </div>
+          <div class="gallery-card w-56 sm:w-64 lg:w-72" style="transform: rotate(-5deg) translateY(22px); margin-left: -52px; z-index: 7;">
+            <div class="bg-white rounded-[var(--radius-20)] p-2.5 border border-brand-surface-dark">
+              <img src="https://placedog.net/400/520?id=9" alt="Husky enjoying a cool blow dry after grooming" class="w-full h-64 sm:h-72 lg:h-80 object-cover rounded-[var(--radius-16)]" loading="lazy">
+            </div>
+          </div>
+          <div class="gallery-card w-56 sm:w-64 lg:w-72" style="transform: rotate(4deg) translateY(-26px); margin-left: -52px; z-index: 8;">
+            <div class="bg-white rounded-[var(--radius-20)] p-2.5 border border-brand-surface-dark">
+              <img src="https://placedog.net/400/520?id=11" alt="Beagle with sparkling clean ears after grooming" class="w-full h-64 sm:h-72 lg:h-80 object-cover rounded-[var(--radius-16)]" loading="lazy">
+            </div>
+          </div>
+
+          <!-- ── Set B (duplicate for seamless loop) ── -->
+          <div class="gallery-card w-56 sm:w-64 lg:w-72" style="transform: rotate(-6deg); margin-left: -52px; z-index: 1;" aria-hidden="true">
+            <div class="bg-white rounded-[var(--radius-20)] p-2.5 border border-brand-surface-dark">
+              <img src="https://placedog.net/400/520?id=2" alt="" class="w-full h-64 sm:h-72 lg:h-80 object-cover rounded-[var(--radius-16)]" loading="lazy">
+            </div>
+          </div>
+          <div class="gallery-card w-56 sm:w-64 lg:w-72" style="transform: rotate(4deg) translateY(-28px); margin-left: -52px; z-index: 2;" aria-hidden="true">
+            <div class="bg-white rounded-[var(--radius-20)] p-2.5 border border-brand-surface-dark">
+              <img src="https://placedog.net/400/520?id=3" alt="" class="w-full h-64 sm:h-72 lg:h-80 object-cover rounded-[var(--radius-16)]" loading="lazy">
+            </div>
+          </div>
+          <div class="gallery-card w-56 sm:w-64 lg:w-72" style="transform: rotate(-3deg) translateY(16px); margin-left: -52px; z-index: 3;" aria-hidden="true">
+            <div class="bg-white rounded-[var(--radius-20)] p-2.5 border border-brand-surface-dark">
+              <img src="https://placedog.net/400/520?id=4" alt="" class="w-full h-64 sm:h-72 lg:h-80 object-cover rounded-[var(--radius-16)]" loading="lazy">
+            </div>
+          </div>
+          <div class="gallery-card w-56 sm:w-64 lg:w-72" style="transform: rotate(5deg) translateY(-32px); margin-left: -52px; z-index: 4;" aria-hidden="true">
+            <div class="bg-white rounded-[var(--radius-20)] p-2.5 border border-brand-surface-dark">
+              <img src="https://placedog.net/400/520?id=6" alt="" class="w-full h-64 sm:h-72 lg:h-80 object-cover rounded-[var(--radius-16)]" loading="lazy">
+            </div>
+          </div>
+          <div class="gallery-card w-56 sm:w-64 lg:w-72" style="transform: rotate(-4deg) translateY(28px); margin-left: -52px; z-index: 5;" aria-hidden="true">
+            <div class="bg-white rounded-[var(--radius-20)] p-2.5 border border-brand-surface-dark">
+              <img src="https://placedog.net/400/520?id=7" alt="" class="w-full h-64 sm:h-72 lg:h-80 object-cover rounded-[var(--radius-16)]" loading="lazy">
+            </div>
+          </div>
+          <div class="gallery-card w-56 sm:w-64 lg:w-72" style="transform: rotate(3deg) translateY(-18px); margin-left: -52px; z-index: 6;" aria-hidden="true">
+            <div class="bg-white rounded-[var(--radius-20)] p-2.5 border border-brand-surface-dark">
+              <img src="https://placedog.net/400/520?id=8" alt="" class="w-full h-64 sm:h-72 lg:h-80 object-cover rounded-[var(--radius-16)]" loading="lazy">
+            </div>
+          </div>
+          <div class="gallery-card w-56 sm:w-64 lg:w-72" style="transform: rotate(-5deg) translateY(22px); margin-left: -52px; z-index: 7;" aria-hidden="true">
+            <div class="bg-white rounded-[var(--radius-20)] p-2.5 border border-brand-surface-dark">
+              <img src="https://placedog.net/400/520?id=9" alt="" class="w-full h-64 sm:h-72 lg:h-80 object-cover rounded-[var(--radius-16)]" loading="lazy">
+            </div>
+          </div>
+          <div class="gallery-card w-56 sm:w-64 lg:w-72" style="transform: rotate(4deg) translateY(-26px); margin-left: -52px; z-index: 8;" aria-hidden="true">
+            <div class="bg-white rounded-[var(--radius-20)] p-2.5 border border-brand-surface-dark">
+              <img src="https://placedog.net/400/520?id=11" alt="" class="w-full h-64 sm:h-72 lg:h-80 object-cover rounded-[var(--radius-16)]" loading="lazy">
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================ -->
+    <!-- 7. METRICS                                    -->
+    <!-- ============================================ -->
+    <section class="bg-brand-primary py-20 sm:py-24 relative overflow-hidden">
+      <div class="absolute inset-0 paw-pattern opacity-10" aria-hidden="true"></div>
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative">
+        <div class="grid grid-cols-2 lg:grid-cols-4 gap-8 lg:gap-12 text-center">
+          <div class="fade-in">
+            <p class="font-heading font-extrabold text-4xl sm:text-5xl text-brand-accent mb-2">
+              <span class="counter" data-target="500">0</span>+
+            </p>
+            <p class="text-white/80 text-sm sm:text-base font-medium">Happy Pets</p>
+          </div>
+          <div class="fade-in" style="transition-delay: 0.1s;">
+            <p class="font-heading font-extrabold text-4xl sm:text-5xl text-brand-accent mb-2">
+              <span class="counter" data-target="10">0</span>
+            </p>
+            <p class="text-white/80 text-sm sm:text-base font-medium">Years Experience</p>
+          </div>
+          <div class="fade-in" style="transition-delay: 0.2s;">
+            <p class="font-heading font-extrabold text-4xl sm:text-5xl text-brand-accent mb-2">
+              <span class="counter" data-target="20">0</span>+
+            </p>
+            <p class="text-white/80 text-sm sm:text-base font-medium">Breeds Served</p>
+          </div>
+          <div class="fade-in" style="transition-delay: 0.3s;">
+            <p class="font-heading font-extrabold text-4xl sm:text-5xl text-brand-accent mb-2">
+              4.9<span class="text-3xl">&#9733;</span>
+            </p>
+            <p class="text-white/80 text-sm sm:text-base font-medium">Average Rating</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================ -->
+    <!-- 8. TEAM                                       -->
+    <!-- ============================================ -->
+    <section id="team" class="bg-brand-bg py-20 sm:py-24">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center max-w-2xl mx-auto mb-16 fade-in">
+          <span class="inline-block px-4 py-1.5 bg-brand-primary/10 text-brand-primary rounded-full text-sm font-semibold mb-4">Our Team</span>
+          <h2 class="font-heading font-extrabold text-3xl sm:text-4xl text-brand-primary mb-4">Meet the Pack</h2>
+          <p class="text-brand-muted text-lg">Our passionate team of groomers brings expertise, patience, and a whole lot of love to every appointment.</p>
+        </div>
+        <div class="grid sm:grid-cols-3 gap-6">
+          <!-- Team Member 1 -->
+          <div class="fade-in relative rounded-[var(--radius-20)] overflow-hidden">
+            <img src="/imgs/Generated Image March 20, 2026 - 12_56PM.jpg" alt="John Carter, Salon Manager at PawCare" class="w-full aspect-[3/4] object-cover" loading="lazy">
+            <div class="absolute bottom-4 left-4 bg-white/95 backdrop-blur-sm rounded-[var(--radius-12)] px-5 py-3">
+              <h3 class="font-heading font-bold text-base text-brand-primary leading-tight">John Carter</h3>
+              <p class="text-brand-muted text-sm">Salon Manager</p>
+            </div>
+          </div>
+          <!-- Team Member 2 -->
+          <div class="fade-in relative rounded-[var(--radius-20)] overflow-hidden" style="transition-delay: 0.1s;">
+            <img src="/imgs/Generated Image March 20, 2026 - 12_55PM.jpg" alt="Lilly Woods, Pet Groomer at PawCare" class="w-full aspect-[3/4] object-cover" loading="lazy">
+            <div class="absolute bottom-4 left-4 bg-white/95 backdrop-blur-sm rounded-[var(--radius-12)] px-5 py-3">
+              <h3 class="font-heading font-bold text-base text-brand-primary leading-tight">Lilly Woods</h3>
+              <p class="text-brand-muted text-sm">Pet Groomer</p>
+            </div>
+          </div>
+          <!-- Team Member 3 -->
+          <div class="fade-in relative rounded-[var(--radius-20)] overflow-hidden" style="transition-delay: 0.2s;">
+            <img src="/imgs/Generated Image March 20, 2026 - 12_57PM.jpg" alt="Sophie Moore, Pet Stylist at PawCare" class="w-full aspect-[3/4] object-cover" loading="lazy">
+            <div class="absolute bottom-4 left-4 bg-white/95 backdrop-blur-sm rounded-[var(--radius-12)] px-5 py-3">
+              <h3 class="font-heading font-bold text-base text-brand-primary leading-tight">Sophie Moore</h3>
+              <p class="text-brand-muted text-sm">Pet Stylist</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================ -->
+    <!-- 9. TESTIMONIALS                               -->
+    <!-- ============================================ -->
+    <section class="bg-brand-bg py-20 sm:py-24 overflow-hidden">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+
+        <!-- Header row: title + decorative lines + arrows -->
+        <div class="flex items-end justify-between mb-12 fade-in">
+          <div class="relative">
+            <h2 class="font-heading font-extrabold text-3xl sm:text-4xl lg:text-5xl text-brand-primary leading-tight">
+              What pet owners<br>say about us
+            </h2>
+            <!-- Decorative dash lines next to heading -->
+            <svg class="absolute -top-2 right-0 sm:right-auto sm:left-[calc(100%+4px)] w-10 h-8 text-brand-primary" viewBox="0 0 40 32" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" style="opacity:0.35">
+              <line x1="20" y1="2" x2="20" y2="12" stroke="currentColor" stroke-width="3.5" stroke-linecap="round"/>
+              <line x1="30" y1="6" x2="36" y2="14" stroke="currentColor" stroke-width="3.5" stroke-linecap="round"/>
+              <line x1="10" y1="6" x2="4" y2="14" stroke="currentColor" stroke-width="3.5" stroke-linecap="round"/>
+            </svg>
+          </div>
+          <!-- Carousel arrows -->
+          <div class="flex items-center gap-3 flex-shrink-0 ml-4">
+            <button id="testimonial-prev" class="w-12 h-12 rounded-full border-2 border-brand-primary/20 flex items-center justify-center text-brand-primary hover:border-brand-primary transition-colors" aria-label="Previous testimonial">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7"/></svg>
+            </button>
+            <button id="testimonial-next" class="w-12 h-12 rounded-full bg-brand-primary flex items-center justify-center text-white hover:bg-brand-primary-light transition-colors" aria-label="Next testimonial">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>
+            </button>
+          </div>
+        </div>
+
+        <!-- Carousel track -->
+        <div class="relative fade-in">
+          <div id="testimonial-track" class="flex gap-6 transition-transform duration-500 ease-in-out" style="will-change: transform;">
+
+            <!-- Slide 1 -->
+            <div class="testimonial-slide flex-shrink-0 w-[85%] sm:w-[70%] lg:w-[58%]">
+              <div class="border border-brand-surface-dark rounded-[var(--radius-20)] overflow-hidden flex flex-col sm:flex-row sm:h-[380px]">
+                <div class="flex flex-col p-6 sm:p-10 flex-1 min-w-0">
+                  <span class="font-heading text-5xl sm:text-6xl text-brand-accent leading-none mb-3 sm:mb-4" aria-hidden="true">&ldquo;</span>
+                  <blockquote class="font-heading font-extrabold text-xl sm:text-2xl lg:text-3xl text-brand-primary leading-snug mb-auto">
+                    PawCare leaves my pup looking fabulous every time!
+                  </blockquote>
+                  <div class="flex items-center gap-3 mt-6 sm:mt-8">
+                    <p class="font-heading font-bold text-sm text-brand-primary">Jessica Parker</p>
+                    <span class="text-brand-muted text-sm">&mdash;</span>
+                    <p class="text-brand-muted text-sm">Los Angeles, CA</p>
+                  </div>
+                </div>
+                <div class="hidden sm:block w-[42%] flex-shrink-0 p-3">
+                  <img src="https://placedog.net/400/600?id=40" alt="Jessica with her happy dog after grooming" class="w-full h-full object-cover rounded-[var(--radius-16)]" loading="lazy">
+                </div>
+              </div>
+            </div>
+
+            <!-- Slide 2 -->
+            <div class="testimonial-slide flex-shrink-0 w-[85%] sm:w-[70%] lg:w-[58%]">
+              <div class="border border-brand-surface-dark rounded-[var(--radius-20)] overflow-hidden flex flex-col sm:flex-row sm:h-[380px]">
+                <div class="flex flex-col p-6 sm:p-10 flex-1 min-w-0">
+                  <span class="font-heading text-5xl sm:text-6xl text-brand-accent leading-none mb-3 sm:mb-4" aria-hidden="true">&ldquo;</span>
+                  <blockquote class="font-heading font-extrabold text-xl sm:text-2xl lg:text-3xl text-brand-primary leading-snug mb-auto">
+                    Wonderful service, so kind and patient with my shy pup.
+                  </blockquote>
+                  <div class="flex items-center gap-3 mt-6 sm:mt-8">
+                    <p class="font-heading font-bold text-sm text-brand-primary">David Kim</p>
+                    <span class="text-brand-muted text-sm">&mdash;</span>
+                    <p class="text-brand-muted text-sm">San Francisco, CA</p>
+                  </div>
+                </div>
+                <div class="hidden sm:block w-[42%] flex-shrink-0 p-3">
+                  <img src="https://placedog.net/400/600?id=41" alt="David with his rescue dog Max" class="w-full h-full object-cover rounded-[var(--radius-16)]" loading="lazy">
+                </div>
+              </div>
+            </div>
+
+            <!-- Slide 3 -->
+            <div class="testimonial-slide flex-shrink-0 w-[85%] sm:w-[70%] lg:w-[58%]">
+              <div class="border border-brand-surface-dark rounded-[var(--radius-20)] overflow-hidden flex flex-col sm:flex-row sm:h-[380px]">
+                <div class="flex flex-col p-6 sm:p-10 flex-1 min-w-0">
+                  <span class="font-heading text-5xl sm:text-6xl text-brand-accent leading-none mb-3 sm:mb-4" aria-hidden="true">&ldquo;</span>
+                  <blockquote class="font-heading font-extrabold text-xl sm:text-2xl lg:text-3xl text-brand-primary leading-snug mb-auto">
+                    My Pomeranians always come home fluffy, clean, and smelling amazing!
+                  </blockquote>
+                  <div class="flex items-center gap-3 mt-6 sm:mt-8">
+                    <p class="font-heading font-bold text-sm text-brand-primary">Rachel Torres</p>
+                    <span class="text-brand-muted text-sm">&mdash;</span>
+                    <p class="text-brand-muted text-sm">Oakland, CA</p>
+                  </div>
+                </div>
+                <div class="hidden sm:block w-[42%] flex-shrink-0 p-3">
+                  <img src="https://placedog.net/400/600?id=42" alt="Rachel with her two Pomeranians Luna and Coco" class="w-full h-full object-cover rounded-[var(--radius-16)]" loading="lazy">
+                </div>
+              </div>
+            </div>
+
+            <!-- Slide 4 -->
+            <div class="testimonial-slide flex-shrink-0 w-[85%] sm:w-[70%] lg:w-[58%]">
+              <div class="border border-brand-surface-dark rounded-[var(--radius-20)] overflow-hidden flex flex-col sm:flex-row sm:h-[380px]">
+                <div class="flex flex-col p-6 sm:p-10 flex-1 min-w-0">
+                  <span class="font-heading text-5xl sm:text-6xl text-brand-accent leading-none mb-3 sm:mb-4" aria-hidden="true">&ldquo;</span>
+                  <blockquote class="font-heading font-extrabold text-xl sm:text-2xl lg:text-3xl text-brand-primary leading-snug mb-auto">
+                    The best groomer in the city, hands down. Five stars every visit!
+                  </blockquote>
+                  <div class="flex items-center gap-3 mt-6 sm:mt-8">
+                    <p class="font-heading font-bold text-sm text-brand-primary">Maria Lopez</p>
+                    <span class="text-brand-muted text-sm">&mdash;</span>
+                    <p class="text-brand-muted text-sm">San Jose, CA</p>
+                  </div>
+                </div>
+                <div class="hidden sm:block w-[42%] flex-shrink-0 p-3">
+                  <img src="https://placedog.net/400/600?id=43" alt="Maria with her dog after a grooming session" class="w-full h-full object-cover rounded-[var(--radius-16)]" loading="lazy">
+                </div>
+              </div>
+            </div>
+
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================ -->
+    <!-- 10. PRICING                                   -->
+    <!-- ============================================ -->
+    <section id="pricing" class="bg-brand-bg py-20 sm:py-24">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center max-w-2xl mx-auto mb-16 fade-in">
+          <span class="inline-block px-4 py-1.5 bg-brand-primary/10 text-brand-primary rounded-full text-sm font-semibold mb-4">Pricing</span>
+          <h2 class="font-heading font-extrabold text-3xl sm:text-4xl text-brand-primary mb-4">Simple, Transparent Pricing</h2>
+          <p class="text-brand-muted text-lg">No hidden fees, no surprises. Choose the package that works best for your pup and budget.</p>
+        </div>
+        <div class="flex flex-col gap-6 max-w-4xl mx-auto">
+          <!-- Small breeds -->
+          <div class="fade-in bg-white rounded-[var(--radius-24)] p-8 sm:p-10 border-2 border-brand-surface hover:border-brand-primary/20 transition-colors duration-300">
+            <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-8">
+              <div class="md:w-1/2">
+                <h3 class="font-heading font-bold text-2xl text-brand-primary mb-5">Small breeds</h3>
+                <ul class="space-y-3">
+                  <li class="flex items-center gap-3 text-sm text-brand-text">
+                    <svg class="w-5 h-5 text-brand-accent flex-shrink-0" fill="currentColor" viewBox="0 0 20 20" aria-hidden="true"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/></svg>
+                    Bathing and drying
+                  </li>
+                  <li class="flex items-center gap-3 text-sm text-brand-text">
+                    <svg class="w-5 h-5 text-brand-accent flex-shrink-0" fill="currentColor" viewBox="0 0 20 20" aria-hidden="true"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/></svg>
+                    Nail trimming
+                  </li>
+                  <li class="flex items-center gap-3 text-sm text-brand-text">
+                    <svg class="w-5 h-5 text-brand-accent flex-shrink-0" fill="currentColor" viewBox="0 0 20 20" aria-hidden="true"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/></svg>
+                    Ear cleaning
+                  </li>
+                  <li class="flex items-center gap-3 text-sm text-brand-text">
+                    <svg class="w-5 h-5 text-brand-accent flex-shrink-0" fill="currentColor" viewBox="0 0 20 20" aria-hidden="true"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/></svg>
+                    Teeth brushing
+                  </li>
+                  <li class="flex items-center gap-3 text-sm text-brand-text">
+                    <svg class="w-5 h-5 text-brand-accent flex-shrink-0" fill="currentColor" viewBox="0 0 20 20" aria-hidden="true"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/></svg>
+                    Flea and tick treatment
+                  </li>
+                </ul>
+              </div>
+              <div class="md:w-1/2 md:pl-8 md:border-l md:border-brand-surface">
+                <div class="mb-4">
+                  <span class="font-heading font-extrabold text-3xl sm:text-4xl text-brand-primary">$35.00</span>
+                  <span class="text-brand-muted text-sm ml-1">USD</span>
+                </div>
+                <p class="text-brand-muted text-sm leading-relaxed mb-6">Perfect for small pups under 20 lbs. A quick refresh including a warm bath, blow dry, nail trim, and ear cleaning to keep your little one looking their best.</p>
+                <a href="#contact" class="inline-flex items-center px-7 py-3 bg-brand-accent text-white font-semibold rounded-full hover:bg-brand-accent-light transition-colors text-sm btn-lift">
+                  View more
+                </a>
+              </div>
+            </div>
+          </div>
+
+          <!-- Medium breeds -->
+          <div class="fade-in bg-white rounded-[var(--radius-24)] p-8 sm:p-10 border-2 border-brand-surface hover:border-brand-primary/20 transition-colors duration-300" style="transition-delay: 0.15s;">
+            <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-8">
+              <div class="md:w-1/2">
+                <h3 class="font-heading font-bold text-2xl text-brand-primary mb-5">Medium breeds</h3>
+                <ul class="space-y-3">
+                  <li class="flex items-center gap-3 text-sm text-brand-text">
+                    <svg class="w-5 h-5 text-brand-accent flex-shrink-0" fill="currentColor" viewBox="0 0 20 20" aria-hidden="true"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/></svg>
+                    Bathing and drying
+                  </li>
+                  <li class="flex items-center gap-3 text-sm text-brand-text">
+                    <svg class="w-5 h-5 text-brand-accent flex-shrink-0" fill="currentColor" viewBox="0 0 20 20" aria-hidden="true"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/></svg>
+                    Haircut & styling
+                  </li>
+                  <li class="flex items-center gap-3 text-sm text-brand-text">
+                    <svg class="w-5 h-5 text-brand-accent flex-shrink-0" fill="currentColor" viewBox="0 0 20 20" aria-hidden="true"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/></svg>
+                    Nail trimming
+                  </li>
+                  <li class="flex items-center gap-3 text-sm text-brand-text">
+                    <svg class="w-5 h-5 text-brand-accent flex-shrink-0" fill="currentColor" viewBox="0 0 20 20" aria-hidden="true"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/></svg>
+                    Ear cleaning
+                  </li>
+                  <li class="flex items-center gap-3 text-sm text-brand-text">
+                    <svg class="w-5 h-5 text-brand-accent flex-shrink-0" fill="currentColor" viewBox="0 0 20 20" aria-hidden="true"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/></svg>
+                    Teeth brushing
+                  </li>
+                  <li class="flex items-center gap-3 text-sm text-brand-text">
+                    <svg class="w-5 h-5 text-brand-accent flex-shrink-0" fill="currentColor" viewBox="0 0 20 20" aria-hidden="true"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/></svg>
+                    Flea and tick treatment
+                  </li>
+                </ul>
+              </div>
+              <div class="md:w-1/2 md:pl-8 md:border-l md:border-brand-surface">
+                <div class="mb-4">
+                  <span class="font-heading font-extrabold text-3xl sm:text-4xl text-brand-primary">$65.00</span>
+                  <span class="text-brand-muted text-sm ml-1">USD</span>
+                </div>
+                <p class="text-brand-muted text-sm leading-relaxed mb-6">Ideal for medium dogs 20–50 lbs. The full grooming experience with a breed-appropriate haircut, styling, and all the essentials to keep them comfortable.</p>
+                <a href="#contact" class="inline-flex items-center px-7 py-3 bg-brand-accent text-white font-semibold rounded-full hover:bg-brand-accent-light transition-colors text-sm btn-lift">
+                  View more
+                </a>
+              </div>
+            </div>
+          </div>
+
+          <!-- Large breeds -->
+          <div class="fade-in bg-white rounded-[var(--radius-24)] p-8 sm:p-10 border-2 border-brand-surface hover:border-brand-primary/20 transition-colors duration-300" style="transition-delay: 0.3s;">
+            <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-8">
+              <div class="md:w-1/2">
+                <h3 class="font-heading font-bold text-2xl text-brand-primary mb-5">Large breeds</h3>
+                <ul class="space-y-3">
+                  <li class="flex items-center gap-3 text-sm text-brand-text">
+                    <svg class="w-5 h-5 text-brand-accent flex-shrink-0" fill="currentColor" viewBox="0 0 20 20" aria-hidden="true"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/></svg>
+                    Bathing and drying
+                  </li>
+                  <li class="flex items-center gap-3 text-sm text-brand-text">
+                    <svg class="w-5 h-5 text-brand-accent flex-shrink-0" fill="currentColor" viewBox="0 0 20 20" aria-hidden="true"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/></svg>
+                    Haircut & styling
+                  </li>
+                  <li class="flex items-center gap-3 text-sm text-brand-text">
+                    <svg class="w-5 h-5 text-brand-accent flex-shrink-0" fill="currentColor" viewBox="0 0 20 20" aria-hidden="true"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/></svg>
+                    Nail trimming
+                  </li>
+                  <li class="flex items-center gap-3 text-sm text-brand-text">
+                    <svg class="w-5 h-5 text-brand-accent flex-shrink-0" fill="currentColor" viewBox="0 0 20 20" aria-hidden="true"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/></svg>
+                    Ear cleaning
+                  </li>
+                  <li class="flex items-center gap-3 text-sm text-brand-text">
+                    <svg class="w-5 h-5 text-brand-accent flex-shrink-0" fill="currentColor" viewBox="0 0 20 20" aria-hidden="true"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/></svg>
+                    Teeth brushing
+                  </li>
+                  <li class="flex items-center gap-3 text-sm text-brand-text">
+                    <svg class="w-5 h-5 text-brand-accent flex-shrink-0" fill="currentColor" viewBox="0 0 20 20" aria-hidden="true"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/></svg>
+                    Flea and tick treatment
+                  </li>
+                  <li class="flex items-center gap-3 text-sm text-brand-text">
+                    <svg class="w-5 h-5 text-brand-accent flex-shrink-0" fill="currentColor" viewBox="0 0 20 20" aria-hidden="true"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/></svg>
+                    De-shedding treatment
+                  </li>
+                  <li class="flex items-center gap-3 text-sm text-brand-text">
+                    <svg class="w-5 h-5 text-brand-accent flex-shrink-0" fill="currentColor" viewBox="0 0 20 20" aria-hidden="true"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/></svg>
+                    Pawdicure & cologne
+                  </li>
+                </ul>
+              </div>
+              <div class="md:w-1/2 md:pl-8 md:border-l md:border-brand-surface">
+                <div class="mb-4">
+                  <span class="font-heading font-extrabold text-3xl sm:text-4xl text-brand-primary">$95.00</span>
+                  <span class="text-brand-muted text-sm ml-1">USD</span>
+                </div>
+                <p class="text-brand-muted text-sm leading-relaxed mb-6">For big pups over 50 lbs. The ultimate spa day with de-shedding treatment, blueberry facial, pawdicure, and cologne — the full VIP experience.</p>
+                <a href="#contact" class="inline-flex items-center px-7 py-3 bg-brand-accent text-white font-semibold rounded-full hover:bg-brand-accent-light transition-colors text-sm btn-lift">
+                  View more
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================ -->
+    <!-- 11. FAQ                                       -->
+    <!-- ============================================ -->
+    <section id="faq" class="bg-brand-surface py-20 sm:py-24">
+      <div class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center mb-16 fade-in">
+          <span class="inline-block px-4 py-1.5 bg-brand-primary/10 text-brand-primary rounded-full text-sm font-semibold mb-4">FAQ</span>
+          <h2 class="font-heading font-extrabold text-3xl sm:text-4xl text-brand-primary mb-4">Got Questions? We've Got Answers</h2>
+          <p class="text-brand-muted text-lg">Everything you need to know about grooming your pup at PawCare.</p>
+        </div>
+        <div class="space-y-4 fade-in">
+          <!-- FAQ 1 -->
+          <div class="bg-white rounded-[var(--radius-16)] overflow-hidden">
+            <button class="faq-toggle w-full flex items-center justify-between p-6 text-left" aria-expanded="false">
+              <span class="font-heading font-bold text-brand-primary text-sm sm:text-base pr-4">How long does a grooming session take?</span>
+              <span class="faq-icon text-brand-primary text-2xl font-light flex-shrink-0">+</span>
+            </button>
+            <div class="faq-answer px-6">
+              <p class="text-brand-muted text-sm leading-relaxed pb-6">Most grooming sessions take between 1.5 to 3 hours depending on your dog's size, coat condition, and the services selected. We never rush — your pup gets all the time and attention they need to look and feel their best.</p>
+            </div>
+          </div>
+          <!-- FAQ 2 -->
+          <div class="bg-white rounded-[var(--radius-16)] overflow-hidden">
+            <button class="faq-toggle w-full flex items-center justify-between p-6 text-left" aria-expanded="false">
+              <span class="font-heading font-bold text-brand-primary text-sm sm:text-base pr-4">Do I need to make an appointment?</span>
+              <span class="faq-icon text-brand-primary text-2xl font-light flex-shrink-0">+</span>
+            </button>
+            <div class="faq-answer px-6">
+              <p class="text-brand-muted text-sm leading-relaxed pb-6">While we do accept walk-ins when available, we highly recommend booking an appointment to guarantee your preferred time slot. You can easily book online through our website or give us a call. Same-day appointments are often available!</p>
+            </div>
+          </div>
+          <!-- FAQ 3 -->
+          <div class="bg-white rounded-[var(--radius-16)] overflow-hidden">
+            <button class="faq-toggle w-full flex items-center justify-between p-6 text-left" aria-expanded="false">
+              <span class="font-heading font-bold text-brand-primary text-sm sm:text-base pr-4">Is my dog safe during grooming?</span>
+              <span class="faq-icon text-brand-primary text-2xl font-light flex-shrink-0">+</span>
+            </button>
+            <div class="faq-answer px-6">
+              <p class="text-brand-muted text-sm leading-relaxed pb-6">Absolutely! Safety is our top priority. All our groomers are certified and trained in pet first aid. We use gentle handling techniques, hypoallergenic products, and maintain a calm, clean environment. We also have experience with anxious dogs and can accommodate special needs.</p>
+            </div>
+          </div>
+          <!-- FAQ 4 -->
+          <div class="bg-white rounded-[var(--radius-16)] overflow-hidden">
+            <button class="faq-toggle w-full flex items-center justify-between p-6 text-left" aria-expanded="false">
+              <span class="font-heading font-bold text-brand-primary text-sm sm:text-base pr-4">What breeds do you groom?</span>
+              <span class="faq-icon text-brand-primary text-2xl font-light flex-shrink-0">+</span>
+            </button>
+            <div class="faq-answer px-6">
+              <p class="text-brand-muted text-sm leading-relaxed pb-6">We groom all breeds and sizes — from tiny Chihuahuas to giant Great Danes! Our team is trained in breed-specific grooming standards, so whether you want a classic Poodle cut or a tidy Labrador trim, we've got it covered.</p>
+            </div>
+          </div>
+          <!-- FAQ 5 -->
+          <div class="bg-white rounded-[var(--radius-16)] overflow-hidden">
+            <button class="faq-toggle w-full flex items-center justify-between p-6 text-left" aria-expanded="false">
+              <span class="font-heading font-bold text-brand-primary text-sm sm:text-base pr-4">What if my dog has skin allergies?</span>
+              <span class="faq-icon text-brand-primary text-2xl font-light flex-shrink-0">+</span>
+            </button>
+            <div class="faq-answer px-6">
+              <p class="text-brand-muted text-sm leading-relaxed pb-6">We carry a range of hypoallergenic and medicated shampoos specifically for sensitive skin. Just let us know about any allergies or skin conditions when you book, and we'll customize the products and process to keep your pup comfortable and itch-free.</p>
+            </div>
+          </div>
+          <!-- FAQ 6 -->
+          <div class="bg-white rounded-[var(--radius-16)] overflow-hidden">
+            <button class="faq-toggle w-full flex items-center justify-between p-6 text-left" aria-expanded="false">
+              <span class="font-heading font-bold text-brand-primary text-sm sm:text-base pr-4">How often should I get my dog groomed?</span>
+              <span class="faq-icon text-brand-primary text-2xl font-light flex-shrink-0">+</span>
+            </button>
+            <div class="faq-answer px-6">
+              <p class="text-brand-muted text-sm leading-relaxed pb-6">It depends on the breed and coat type! Most dogs benefit from professional grooming every 4–8 weeks. Dogs with longer coats or those prone to matting may need more frequent visits. We're happy to recommend a schedule tailored to your dog's specific needs.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================ -->
+    <!-- 12. LOCATION                                  -->
+    <!-- ============================================ -->
+    <section class="bg-brand-bg py-20 sm:py-24">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center max-w-2xl mx-auto mb-10 fade-in">
+          <span class="inline-block px-4 py-1.5 bg-brand-accent/15 text-brand-accent rounded-full text-sm font-semibold mb-4">Find Us</span>
+          <h2 class="font-heading font-extrabold text-3xl sm:text-4xl text-brand-primary mb-4">Visit Our Salon</h2>
+          <p class="text-brand-muted text-lg">We'd love to meet you and your furry friend in person. Drop by anytime during our business hours!</p>
+        </div>
+        <!-- Full-width image container with overlay card -->
+        <div class="relative rounded-[var(--radius-24)] sm:rounded-[var(--radius-32)] overflow-hidden h-[480px] sm:h-[600px] fade-in">
+
+          <!-- Background photo -->
+          <img
+            src="/imgs/Generated Image March 20, 2026 - 11_19AM.jpg"
+            alt="PawCare groomer trimming a Shih Tzu at our salon"
+            class="w-full h-full object-cover"
+            loading="lazy"
+          >
+
+          <!-- Info card — bottom-left overlay -->
+          <div class="absolute bottom-4 left-4 right-4 sm:bottom-10 sm:left-10 sm:right-auto bg-brand-bg/95 backdrop-blur-sm rounded-[var(--radius-20)] sm:rounded-[var(--radius-24)] p-5 sm:p-9 max-w-none sm:max-w-sm w-auto sm:w-full">
+            <h2 class="font-heading font-extrabold text-xl sm:text-3xl text-brand-primary mb-2 sm:mb-3">
+              San Francisco, CA
+            </h2>
+            <p class="text-brand-text text-xs sm:text-base leading-relaxed mb-4 sm:mb-6">
+              Visit us at 123 Bark Avenue, Suite 4. Open 7 days a week — walk-ins welcome, appointments preferred.
+            </p>
+
+            <!-- Phone -->
+            <div class="flex items-center gap-3 mb-4">
+              <div class="w-9 h-9 rounded-full bg-brand-primary/10 flex items-center justify-center flex-shrink-0">
+                <svg class="w-4 h-4 text-brand-primary" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z"/>
+                </svg>
+              </div>
+              <span class="font-heading font-bold text-brand-primary text-sm">(415) 555-PAWS (7297)</span>
+            </div>
+
+            <!-- Email -->
+            <div class="flex items-center gap-3">
+              <div class="w-9 h-9 rounded-full bg-brand-primary/10 flex items-center justify-center flex-shrink-0">
+                <svg class="w-4 h-4 text-brand-primary" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24" aria-hidden="true">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M21.75 6.75v10.5a2.25 2.25 0 01-2.25 2.25h-15a2.25 2.25 0 01-2.25-2.25V6.75m19.5 0A2.25 2.25 0 0019.5 4.5h-15a2.25 2.25 0 00-2.25 2.25m19.5 0v.243a2.25 2.25 0 01-1.07 1.916l-7.5 4.615a2.25 2.25 0 01-2.36 0L3.32 8.91a2.25 2.25 0 01-1.07-1.916V6.75"/>
+                </svg>
+              </div>
+              <span class="font-heading font-bold text-brand-primary text-sm">hello@pawcare.com</span>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================ -->
+    <!-- 13. CTA BANNER                                -->
+    <!-- ============================================ -->
+    <section class="bg-brand-primary py-20 sm:py-24 relative overflow-hidden">
+      <div class="absolute inset-0" aria-hidden="true">
+        <div class="absolute top-0 left-1/4 w-64 h-64 bg-white/5 rounded-full blur-3xl"></div>
+        <div class="absolute bottom-0 right-1/4 w-80 h-80 bg-brand-accent/10 rounded-full blur-3xl"></div>
+      </div>
+      <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center relative fade-in">
+        <h2 class="font-heading font-extrabold text-3xl sm:text-4xl lg:text-5xl text-white mb-6 leading-tight">
+          Ready to Make Your Pup's Day?
+        </h2>
+        <p class="text-white/80 text-lg max-w-2xl mx-auto mb-10">
+          Book a grooming session today and see why hundreds of pet parents trust PawCare to keep their furry friends looking and feeling fantastic.
+        </p>
+        <a href="#contact" class="inline-flex items-center px-10 py-4 bg-brand-accent text-white font-bold rounded-full hover:bg-brand-accent-light btn-lift text-base">
+          Book an Appointment
+          <svg class="w-5 h-5 ml-2" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M17 8l4 4m0 0l-4 4m4-4H3"/></svg>
+        </a>
+      </div>
+    </section>
+
+    <!-- ============================================ -->
+    <!-- 14. CONTACT                                   -->
+    <!-- ============================================ -->
+    <section id="contact" class="bg-brand-surface py-20 sm:py-24">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center max-w-2xl mx-auto mb-16 fade-in">
+          <span class="inline-block px-4 py-1.5 bg-brand-primary/10 text-brand-primary rounded-full text-sm font-semibold mb-4">Contact Us</span>
+          <h2 class="font-heading font-extrabold text-3xl sm:text-4xl text-brand-primary mb-4">Get in Touch</h2>
+          <p class="text-brand-muted text-lg">Have a question or ready to book? Fill out the form below and we'll get back to you faster than your dog can fetch a ball.</p>
+        </div>
+        <div class="grid lg:grid-cols-5 gap-12">
+          <!-- Form -->
+          <div class="lg:col-span-3 fade-in-left">
+            <form class="bg-white rounded-[var(--radius-24)] p-8 sm:p-10" action="#" method="POST" novalidate>
+              <div class="grid sm:grid-cols-2 gap-6 mb-6">
+                <div>
+                  <label for="name" class="block font-heading font-bold text-sm text-brand-primary mb-2">Full Name</label>
+                  <input type="text" id="name" name="name" placeholder="Your name" required
+                    class="w-full px-4 py-3 bg-brand-bg border border-brand-surface-dark rounded-[var(--radius-12)] text-sm text-brand-text placeholder:text-brand-muted/60 focus:outline-none focus:ring-2 focus:ring-brand-primary/30 focus:border-brand-primary transition-colors">
+                </div>
+                <div>
+                  <label for="email" class="block font-heading font-bold text-sm text-brand-primary mb-2">Email Address</label>
+                  <input type="email" id="email" name="email" placeholder="you@email.com" required
+                    class="w-full px-4 py-3 bg-brand-bg border border-brand-surface-dark rounded-[var(--radius-12)] text-sm text-brand-text placeholder:text-brand-muted/60 focus:outline-none focus:ring-2 focus:ring-brand-primary/30 focus:border-brand-primary transition-colors">
+                </div>
+              </div>
+              <div class="mb-6">
+                <label for="phone" class="block font-heading font-bold text-sm text-brand-primary mb-2">Phone Number</label>
+                <input type="tel" id="phone" name="phone" placeholder="(555) 123-4567"
+                  class="w-full px-4 py-3 bg-brand-bg border border-brand-surface-dark rounded-[var(--radius-12)] text-sm text-brand-text placeholder:text-brand-muted/60 focus:outline-none focus:ring-2 focus:ring-brand-primary/30 focus:border-brand-primary transition-colors">
+              </div>
+              <div class="mb-6">
+                <label for="message" class="block font-heading font-bold text-sm text-brand-primary mb-2">Message</label>
+                <textarea id="message" name="message" rows="5" placeholder="Tell us about your pup and what services you're interested in..." required
+                  class="w-full px-4 py-3 bg-brand-bg border border-brand-surface-dark rounded-[var(--radius-12)] text-sm text-brand-text placeholder:text-brand-muted/60 focus:outline-none focus:ring-2 focus:ring-brand-primary/30 focus:border-brand-primary transition-colors resize-none"></textarea>
+              </div>
+              <button type="submit" class="w-full sm:w-auto px-10 py-3.5 bg-brand-primary text-white font-semibold rounded-full hover:bg-brand-primary-light btn-lift text-sm">
+                Send Message
+              </button>
+            </form>
+          </div>
+          <!-- Contact Info Sidebar -->
+          <div class="lg:col-span-2 fade-in-right">
+            <div class="bg-brand-primary rounded-[var(--radius-24)] p-8 sm:p-10 text-white h-full">
+              <h3 class="font-heading font-bold text-xl mb-6">Contact Information</h3>
+              <p class="text-white/70 text-sm mb-8 leading-relaxed">We're here to help and answer any question you might have. We look forward to hearing from you!</p>
+              <div class="space-y-6">
+                <div class="flex items-center gap-4">
+                  <div class="w-10 h-10 bg-white/10 rounded-[var(--radius-10)] flex items-center justify-center flex-shrink-0">
+                    <svg class="w-5 h-5 text-brand-accent" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M2.25 6.75c0 8.284 6.716 15 15 15h2.25a2.25 2.25 0 002.25-2.25v-1.372c0-.516-.351-.966-.852-1.091l-4.423-1.106c-.44-.11-.902.055-1.173.417l-.97 1.293c-.282.376-.769.542-1.21.38a12.035 12.035 0 01-7.143-7.143c-.162-.441.004-.928.38-1.21l1.293-.97c.363-.271.527-.734.417-1.173L6.963 3.102a1.125 1.125 0 00-1.091-.852H4.5A2.25 2.25 0 002.25 4.5v2.25z"/></svg>
+                  </div>
+                  <span class="text-sm">(415) 555-PAWS (7297)</span>
+                </div>
+                <div class="flex items-center gap-4">
+                  <div class="w-10 h-10 bg-white/10 rounded-[var(--radius-10)] flex items-center justify-center flex-shrink-0">
+                    <svg class="w-5 h-5 text-brand-accent" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M21.75 6.75v10.5a2.25 2.25 0 01-2.25 2.25h-15a2.25 2.25 0 01-2.25-2.25V6.75m19.5 0A2.25 2.25 0 0019.5 4.5h-15a2.25 2.25 0 00-2.25 2.25m19.5 0v.243a2.25 2.25 0 01-1.07 1.916l-7.5 4.615a2.25 2.25 0 01-2.36 0L3.32 8.91a2.25 2.25 0 01-1.07-1.916V6.75"/></svg>
+                  </div>
+                  <span class="text-sm">hello@pawcare.com</span>
+                </div>
+                <div class="flex items-center gap-4">
+                  <div class="w-10 h-10 bg-white/10 rounded-[var(--radius-10)] flex items-center justify-center flex-shrink-0">
+                    <svg class="w-5 h-5 text-brand-accent" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M15 10.5a3 3 0 11-6 0 3 3 0 016 0z"/><path stroke-linecap="round" stroke-linejoin="round" d="M19.5 10.5c0 7.142-7.5 11.25-7.5 11.25S4.5 17.642 4.5 10.5a7.5 7.5 0 1115 0z"/></svg>
+                  </div>
+                  <span class="text-sm">123 Bark Avenue, Suite 4<br>San Francisco, CA 94102</span>
+                </div>
+              </div>
+              <hr class="border-white/15 my-8">
+              <p class="font-heading font-bold text-sm mb-4">Follow Us</p>
+              <div class="flex gap-3">
+                <a href="#" class="w-10 h-10 bg-white/10 rounded-full flex items-center justify-center hover:bg-white/20 transition-colors" aria-label="PawCare Instagram">
+                  <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 100 12.324 6.162 6.162 0 000-12.324zM12 16a4 4 0 110-8 4 4 0 010 8zm6.406-11.845a1.44 1.44 0 100 2.881 1.44 1.44 0 000-2.881z"/></svg>
+                </a>
+                <a href="#" class="w-10 h-10 bg-white/10 rounded-full flex items-center justify-center hover:bg-white/20 transition-colors" aria-label="PawCare Facebook">
+                  <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg>
+                </a>
+                <a href="#" class="w-10 h-10 bg-white/10 rounded-full flex items-center justify-center hover:bg-white/20 transition-colors" aria-label="PawCare Twitter">
+                  <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+                </a>
+                <a href="#" class="w-10 h-10 bg-white/10 rounded-full flex items-center justify-center hover:bg-white/20 transition-colors" aria-label="PawCare TikTok">
+                  <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M19.59 6.69a4.83 4.83 0 01-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 01-2.88 2.5 2.89 2.89 0 01-2.89-2.89 2.89 2.89 0 012.89-2.89c.28 0 .54.04.79.1v-3.5a6.37 6.37 0 00-.79-.05A6.34 6.34 0 003.15 15.2a6.34 6.34 0 0010.86-4.43v-7a8.16 8.16 0 005.58 2.18v-3.45l-.01.19z"/></svg>
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ============================================ -->
+  <!-- 15. FOOTER                                    -->
+  <!-- ============================================ -->
+  <footer class="bg-[#F2E9E1]">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-8 sm:pb-10">
+      <div class="bg-brand-primary text-white rounded-[var(--radius-32)] overflow-hidden">
+        <div class="px-8 sm:px-12 lg:px-16 py-16">
+          <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-10">
+            <!-- Brand -->
+            <div class="sm:col-span-2 lg:col-span-1">
+              <a href="#" class="flex items-center gap-2 mb-4" aria-label="PawCare Home">
+                <div class="w-10 h-10 bg-white/15 rounded-full flex items-center justify-center">
+                  <svg class="w-6 h-6 text-white" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M12 18c-1.5 0-2.8-.6-3.7-1.5C7.3 15.6 6.5 14 6.5 12.5c0-1 .3-1.9.8-2.7.5-.8 1.2-1.3 2-1.5.3-.1.5 0 .7.2.2.2.2.5.1.7-.4.6-.6 1.2-.6 1.8 0 1.8 1.5 3.2 3.5 3.2s3.5-1.4 3.5-3.2c0-.6-.2-1.2-.6-1.8-.1-.2-.1-.5.1-.7.2-.2.4-.3.7-.2.8.2 1.5.7 2 1.5.5.8.8 1.7.8 2.7 0 1.5-.8 3.1-1.8 4C16.8 17.4 13.5 18 12 18zM8.5 8c-1.1 0-2-.9-2-2s.9-2 2-2 2 .9 2 2-.9 2-2 2zm7 0c-1.1 0-2-.9-2-2s.9-2 2-2 2 .9 2 2-.9 2-2 2zM5 11c-1.1 0-2-.9-2-2s.9-2 2-2 2 .9 2 2-.9 2-2 2zm14 0c-1.1 0-2-.9-2-2s.9-2 2-2 2 .9 2 2-.9 2-2 2z"/>
+                  </svg>
+                </div>
+                <span class="font-heading font-bold text-xl">PawCare</span>
+              </a>
+              <p class="text-white/60 text-sm leading-relaxed mb-6">Where every dog leaves happy. Premium grooming services with love, care, and a whole lot of tail wags.</p>
+              <div class="flex gap-3">
+                <a href="#" class="w-9 h-9 bg-white/10 rounded-full flex items-center justify-center hover:bg-white/20 transition-colors" aria-label="PawCare Instagram">
+                  <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 100 12.324 6.162 6.162 0 000-12.324zM12 16a4 4 0 110-8 4 4 0 010 8zm6.406-11.845a1.44 1.44 0 100 2.881 1.44 1.44 0 000-2.881z"/></svg>
+                </a>
+                <a href="#" class="w-9 h-9 bg-white/10 rounded-full flex items-center justify-center hover:bg-white/20 transition-colors" aria-label="PawCare Facebook">
+                  <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg>
+                </a>
+                <a href="#" class="w-9 h-9 bg-white/10 rounded-full flex items-center justify-center hover:bg-white/20 transition-colors" aria-label="PawCare Twitter">
+                  <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+                </a>
+              </div>
+            </div>
+            <!-- Quick Links -->
+            <div>
+              <h4 class="font-heading font-bold text-sm mb-4 uppercase tracking-wider">Quick Links</h4>
+              <ul class="space-y-3">
+                <li><a href="#services" class="text-white/60 text-sm hover:text-white transition-colors">Services</a></li>
+                <li><a href="#about" class="text-white/60 text-sm hover:text-white transition-colors">About Us</a></li>
+                <li><a href="#gallery" class="text-white/60 text-sm hover:text-white transition-colors">Gallery</a></li>
+                <li><a href="#pricing" class="text-white/60 text-sm hover:text-white transition-colors">Pricing</a></li>
+                <li><a href="#faq" class="text-white/60 text-sm hover:text-white transition-colors">FAQ</a></li>
+              </ul>
+            </div>
+            <!-- Services -->
+            <div>
+              <h4 class="font-heading font-bold text-sm mb-4 uppercase tracking-wider">Services</h4>
+              <ul class="space-y-3">
+                <li><a href="#services" class="text-white/60 text-sm hover:text-white transition-colors">Full Grooming</a></li>
+                <li><a href="#services" class="text-white/60 text-sm hover:text-white transition-colors">Bath & Dry</a></li>
+                <li><a href="#services" class="text-white/60 text-sm hover:text-white transition-colors">Nail Trimming</a></li>
+                <li><a href="#services" class="text-white/60 text-sm hover:text-white transition-colors">Style & Finishing</a></li>
+                <li><a href="#services" class="text-white/60 text-sm hover:text-white transition-colors">Puppy's First Groom</a></li>
+              </ul>
+            </div>
+            <!-- Contact -->
+            <div>
+              <h4 class="font-heading font-bold text-sm mb-4 uppercase tracking-wider">Contact</h4>
+              <ul class="space-y-3">
+                <li class="text-white/60 text-sm">123 Bark Avenue, Suite 4</li>
+                <li class="text-white/60 text-sm">San Francisco, CA 94102</li>
+                <li class="text-white/60 text-sm">(415) 555-PAWS (7297)</li>
+                <li class="text-white/60 text-sm">hello@pawcare.com</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+        <div class="border-t border-white/10">
+          <div class="px-8 sm:px-12 lg:px-16 py-6 flex flex-col sm:flex-row items-center justify-between gap-4">
+            <p class="text-white/40 text-xs">&copy; 2026 PawCare. All rights reserved.</p>
+            <div class="flex gap-6">
+              <a href="#" class="text-white/40 text-xs hover:text-white/70 transition-colors">Privacy Policy</a>
+              <a href="#" class="text-white/40 text-xs hover:text-white/70 transition-colors">Terms of Service</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ============================================ -->
+  <!-- JAVASCRIPT                                    -->
+  <!-- ============================================ -->
+  <script>
+    (function () {
+      'use strict';
+
+      // ── Mobile Menu ──
+      const menuToggle = document.getElementById('menu-toggle');
+      const menuClose = document.getElementById('menu-close');
+      const mobileMenu = document.getElementById('mobile-menu');
+      const menuOverlay = document.getElementById('menu-overlay');
+
+      function openMenu() {
+        mobileMenu.classList.add('open');
+        menuOverlay.classList.remove('hidden');
+        menuToggle.setAttribute('aria-expanded', 'true');
+        document.body.style.overflow = 'hidden';
+      }
+
+      function closeMenu() {
+        mobileMenu.classList.remove('open');
+        menuOverlay.classList.add('hidden');
+        menuToggle.setAttribute('aria-expanded', 'false');
+        document.body.style.overflow = '';
+      }
+
+      menuToggle.addEventListener('click', openMenu);
+      menuClose.addEventListener('click', closeMenu);
+      menuOverlay.addEventListener('click', closeMenu);
+
+      // Close mobile menu on nav link click
+      mobileMenu.querySelectorAll('a').forEach(function (link) {
+        link.addEventListener('click', closeMenu);
+      });
+
+      // ── Scroll-triggered Fade-in Animations ──
+      var animElements = document.querySelectorAll('.fade-in, .fade-in-left, .fade-in-right');
+      var animObserver = new IntersectionObserver(function (entries) {
+        entries.forEach(function (entry) {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('visible');
+            animObserver.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.1, rootMargin: '0px 0px -40px 0px' });
+
+      animElements.forEach(function (el) {
+        animObserver.observe(el);
+      });
+
+      // ── Counter Animation ──
+      var counters = document.querySelectorAll('.counter');
+      var counterAnimated = false;
+
+      var counterObserver = new IntersectionObserver(function (entries) {
+        entries.forEach(function (entry) {
+          if (entry.isIntersecting && !counterAnimated) {
+            counterAnimated = true;
+            counters.forEach(function (counter) {
+              var target = parseInt(counter.getAttribute('data-target'), 10);
+              var duration = 2000;
+              var start = 0;
+              var startTime = null;
+
+              function step(timestamp) {
+                if (!startTime) startTime = timestamp;
+                var progress = Math.min((timestamp - startTime) / duration, 1);
+                var eased = 1 - Math.pow(1 - progress, 3); // ease-out cubic
+                counter.textContent = Math.floor(eased * target);
+                if (progress < 1) {
+                  requestAnimationFrame(step);
+                } else {
+                  counter.textContent = target;
+                }
+              }
+
+              requestAnimationFrame(step);
+            });
+            counterObserver.disconnect();
+          }
+        });
+      }, { threshold: 0.3 });
+
+      counters.forEach(function (c) {
+        counterObserver.observe(c.closest('div'));
+      });
+
+      // ── Testimonial Carousel ──
+      (function () {
+        var track = document.getElementById('testimonial-track');
+        var prevBtn = document.getElementById('testimonial-prev');
+        var nextBtn = document.getElementById('testimonial-next');
+        if (!track || !prevBtn || !nextBtn) return;
+
+        var slides = track.querySelectorAll('.testimonial-slide');
+        var currentIndex = 0;
+        var totalSteps = slides.length;
+
+        function getOffset() {
+          var offset = 0;
+          for (var i = 0; i < currentIndex; i++) {
+            offset += slides[i].offsetWidth + 24; // 24px = gap-6
+          }
+          return offset;
+        }
+
+        function update() {
+          track.style.transform = 'translateX(-' + getOffset() + 'px)';
+        }
+
+        nextBtn.addEventListener('click', function () {
+          if (currentIndex < totalSteps - 1) {
+            currentIndex++;
+          } else {
+            currentIndex = 0;
+          }
+          update();
+        });
+
+        prevBtn.addEventListener('click', function () {
+          if (currentIndex > 0) {
+            currentIndex--;
+          } else {
+            currentIndex = totalSteps - 1;
+          }
+          update();
+        });
+
+        // Recalculate on resize
+        window.addEventListener('resize', function () { update(); });
+      })();
+
+      // ── FAQ Accordion ──
+      document.querySelectorAll('.faq-toggle').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          var answer = this.nextElementSibling;
+          var icon = this.querySelector('.faq-icon');
+          var isOpen = answer.classList.contains('open');
+
+          // Close all
+          document.querySelectorAll('.faq-answer').forEach(function (a) {
+            a.classList.remove('open');
+          });
+          document.querySelectorAll('.faq-icon').forEach(function (i) {
+            i.classList.remove('rotate');
+          });
+          document.querySelectorAll('.faq-toggle').forEach(function (t) {
+            t.setAttribute('aria-expanded', 'false');
+          });
+
+          // Open clicked (if it wasn't already open)
+          if (!isOpen) {
+            answer.classList.add('open');
+            icon.classList.add('rotate');
+            this.setAttribute('aria-expanded', 'true');
+          }
+        });
+      });
+
+      // ── Form Submission (Static) ──
+      var form = document.querySelector('form');
+      if (form) {
+        form.addEventListener('submit', function (e) {
+          e.preventDefault();
+          var btn = form.querySelector('button[type="submit"]');
+          var originalText = btn.textContent;
+          btn.textContent = 'Message Sent!';
+          btn.classList.remove('bg-brand-primary', 'hover:bg-brand-primary-light');
+          btn.classList.add('bg-brand-accent');
+          form.reset();
+          setTimeout(function () {
+            btn.textContent = originalText;
+            btn.classList.remove('bg-brand-accent');
+            btn.classList.add('bg-brand-primary', 'hover:bg-brand-primary-light');
+          }, 3000);
+        });
+      }
+
+    })();
+  </script>
+</body>
+</html>
